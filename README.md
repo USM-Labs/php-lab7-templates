@@ -30,16 +30,6 @@ Twig-вариант открывается по адресу:
 http://localhost/projects/usm/lab7/index.php?view=twig
 ```
 
-Проверка синтаксиса:
-
-```bash
-/Applications/XAMPP/xamppfiles/bin/php -l index.php
-/Applications/XAMPP/xamppfiles/bin/php -l src/SecretNoteRepository.php
-/Applications/XAMPP/xamppfiles/bin/php -l src/SecretNoteValidator.php
-/Applications/XAMPP/xamppfiles/bin/php -l src/ValidatorInterface.php
-/Applications/XAMPP/xamppfiles/bin/php -l src/helpers.php
-```
-
 ## Описание работы
 
 Продолжена мини-система тайных признаний из лабораторной работы №6. Проект разделен на логику и представление:
