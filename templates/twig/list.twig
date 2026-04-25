@@ -1,0 +1,36 @@
+<section>
+    <h2>Сохраненные записи</h2>
+    <p class="sort">
+        Сортировка:
+        <a href="?view=twig&sort=created_at">по дате</a>
+        <a href="?view=twig&sort=category">по категории</a>
+        <a href="?view=twig&sort=author">по автору</a>
+    </p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Дата</th>
+                <th>Заголовок</th>
+                <th>Автор</th>
+                <th>Категория</th>
+                <th>Настроение</th>
+                <th>Публичность</th>
+                <th>Текст</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for note in notes %}
+                <tr>
+                    <td>{{ note.created_at }}</td>
+                    <td>{{ note.title }}</td>
+                    <td>{{ note.author }}</td>
+                    <td>{{ categories[note.category]|default(note.category) }}</td>
+                    <td>{{ note.mood|mood_icon }} {{ moods[note.mood]|default(note.mood) }}</td>
+                    <td>{{ note.visibility }}</td>
+                    <td>{{ note.confession|nl2br }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>

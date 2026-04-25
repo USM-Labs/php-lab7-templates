@@ -1,0 +1,54 @@
+{% if success %}
+    <p class="success">Запись успешно сохранена.</p>
+{% endif %}
+
+{% if errors %}
+    <div class="errors">
+        <strong>Исправьте ошибки:</strong>
+        <ul>
+            {% for error in errors %}
+                <li>{{ error }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+{% endif %}
+
+<section>
+    <h2>Новое признание</h2>
+    <form method="post" action="index.php?view=twig">
+        <input type="hidden" name="view" value="twig">
+
+        <label for="title">Заголовок</label>
+        <input id="title" name="title" type="text" minlength="3" maxlength="80" required value="{{ old.title|default('') }}">
+
+        <label for="author">Автор</label>
+        <input id="author" name="author" type="text" minlength="2" maxlength="60" required value="{{ old.author|default('') }}">
+
+        <label for="category">Категория</label>
+        <select id="category" name="category" required>
+            {% for value, label in categories %}
+                <option value="{{ value }}" {% if old.category|default('') == value %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+
+        <label for="mood">Настроение</label>
+        <select id="mood" name="mood" required>
+            {% for value, label in moods %}
+                <option value="{{ value }}" {% if old.mood|default('') == value %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+
+        <label for="confession">Текст признания</label>
+        <textarea id="confession" name="confession" minlength="10" maxlength="1000" required>{{ old.confession|default('') }}</textarea>
+
+        <label for="created_at">Дата создания</label>
+        <input id="created_at" name="created_at" type="date" required value="{{ old.created_at|default('') }}">
+
+        <label class="checkbox">
+            <input type="checkbox" name="visibility" value="public" {% if old.visibility|default('') == 'public' %}checked{% endif %}>
+            Можно показывать публично
+        </label>
+
+        <button type="submit">Сохранить</button>
+    </form>
+</section>
